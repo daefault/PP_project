@@ -5,7 +5,7 @@ import "errors"
 var (
 	InvalidParams = errors.New("Некорректные параметры игры")
 	CellOutOfBounds = errors.New("Клетка вне диапазона")
-	ErrGameOver = errors.New("Игра закончена")
+	GameOver = errors.New("Игра закончена")
 )
 
 func validate(width, height, mines int) error {

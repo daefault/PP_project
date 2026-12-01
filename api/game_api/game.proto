@@ -1,0 +1,64 @@
+syntax = "proto3";
+package games.service.v1;
+option go_package = "github.com/daefault/PP_Project/internal/pb/game_api";
+import "models/game_model.proto";
+import "google/api/annotations.proto";
+import "models/stats_model.proto";
+
+service GameService {
+    rpc CreateGame (CreateGameRequest) returns (games.models.v1.GameModel) {
+        option (google.api.http) = {
+            post: "/games"
+            body: "*"
+        };
+    }
+    rpc GetGame (GetGameRequest) returns (games.models.v1.GameModel) {
+        option (google.api.http) = {
+            get: "/games/{gameId}"
+        };
+    }
+    rpc OpenCell (OpenCellRequest) returns (games.models.v1.GameModel) {
+        option (google.api.http) = {
+            post: "/games/{gameId}/open"
+            body: "*"
+        };
+    }
+    rpc FlagCell (FlagCellRequest) returns (games.models.v1.GameModel) {
+        option (google.api.http) = {
+            post: "/games/{gameId}/flag"
+            body: "*"
+        };
+    }
+    rpc GetPlayerStats (GetPlayerStatsRequest) returns (games.models.v1.PlayerStatsModel) {
+        option (google.api.http) = {
+            get: "/games/stats/{player}"
+        };
+    }
+}
+
+message CreateGameRequest {
+    int32 width = 1;
+    int32 height = 2;
+    int32 mines = 3;
+    string player = 4;
+}
+
+message GetGameRequest {
+    string gameId = 1;
+}
+
+message OpenCellRequest {
+    string gameId = 1;
+    int32 x = 2;
+    int32 y = 3;
+}
+
+message FlagCellRequest {
+    string gameId = 1;
+    int32 x = 2;
+    int32 y = 3;
+}
+
+message GetPlayerStatsRequest {
+    string player = 1;
+}

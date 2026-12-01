@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package games.models.v1;
+option go_package = "github.com/daefault/PP_Project/internal/pb/models";
+
+message CellModel {
+    int32 state = 1;
+    int32 minesNear = 2;
+    bool  mine = 3;
+}
+
+message GameModel {
+    string id = 1;
+    int32 width = 2;
+    int32 height = 3;
+    int32 mines = 4;
+    int32 status = 5;
+    string player = 6;
+    int32  moves = 7;
+    repeated CellModel cells = 8;
+}

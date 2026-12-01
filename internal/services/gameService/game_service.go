@@ -1,15 +1,18 @@
 package gameService
 
-import "math/rand"
-
+import (
+	"math/rand"
+	"github.com/google/uuid"
+	"time"
+)
 
 type CellState int 
 type GameStatus int 
 
 const (
-	CellClosed CellState = iota
-	CellOpen
-	CellFlagged
+	Closed CellState = iota
+	Open
+	Flagged
 )
 const (
 	StatusInProgress GameStatus = iota
@@ -24,28 +27,34 @@ type Cell struct {
 }
 
 type Game struct {
+	Id string
 	Width int
 	Height int
 	Mines int 
 	Cells []Cell
 	Status GameStatus
-	num_generator *rand.Rand
+	Player string
+	Moves int
+	Num_generator *rand.Rand
+	Start time.Time
 }
 
 func NewGame(width, height, mines int, num_generator *rand.Rand) (*Game, error){
 	if err:= validate(width, height, mines); err!= nil{
 		return nil, err
 	}
-	g:= &Game{
+	game:= &Game{
+		Id: uuid.NewString(),
 		Width: width,
 		Height: height,
 		Mines: mines,
 		Cells: make([]Cell, width*height),
 		Status: StatusInProgress,
-		num_generator: num_generator,
+		Num_generator: num_generator,
+		Start: time.Now(),
 	}
-	g.placeMines()
+	game.placeMines()
 
-	return g, nil
+	return game, nil
 }
 

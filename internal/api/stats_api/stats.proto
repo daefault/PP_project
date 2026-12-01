@@ -1,0 +1,17 @@
+syntax = "proto3";
+package games.stats.v1;
+option go_package = "github.com/daefault/PP_Project/internal/pb/stats_api";
+import "models/stats_model.proto";
+import "google/api/annotations.proto";
+
+service StatsService {
+    rpc GetPlayerStats (GetPlayerStatsRequest) returns (games.models.v1.PlayerStatsModel) {
+        option (google.api.http) = {
+            get: "/stats/{playerName}"
+        };
+    }
+}
+
+message GetPlayerStatsRequest {
+    string player = 1;
+}

@@ -8,11 +8,11 @@ import (
 
 func newTestGame(t *testing.T, width, height, mines int) *Game {
 	t.Helper()
-	g, err := NewGame(width, height, mines, rand.New(rand.NewSource(42)))
+	game, err := NewGame(width, height, mines, rand.New(rand.NewSource(42)))
 	if err != nil {
 		t.Fatalf("ошибка = %v", err)
 	}
-	return g
+	return game
 }
 
 func TestInvalidParameters(t *testing.T) {
@@ -38,9 +38,9 @@ func TestInvalidParameters(t *testing.T) {
 }
 
 func TestPlacesMines(t *testing.T) {
-	g := newTestGame(t, 9, 9, 10)
+	game := newTestGame(t, 9, 9, 10)
 	count := 0
-	for _, c := range g.Cells{
+	for _, c := range game.Cells{
 		if c.Mine{
 			count++
 		}

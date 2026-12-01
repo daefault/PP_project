@@ -1,26 +1,26 @@
 package gameService
 
-func (g *Game) index(x, y int) int {
-	return y*g.Width + x
+func (game *Game) index(x, y int) int {
+	return y*game.Width + x
 }
 
-func (g *Game) placeMines() {
-	total := g.Width * g.Height
-	placement := g.num_generator.Perm(total)
-	for _, pos:= range placement[:g.Mines]{
-		g.Cells[pos].Mine = true
+func (game *Game) placeMines() {
+	total := game.Width * game.Height
+	placement := game.Num_generator.Perm(total)
+	for _, pos:= range placement[:game.Mines]{
+		game.Cells[pos].Mine = true
 	}
-	for y :=0; y< g.Height; y++ {
-		for x:= 0; x < g.Width; x++{
-			if g.Cells[g.index(x,y)].Mine {
+	for y :=0; y< game.Height; y++ {
+		for x:= 0; x < game.Width; x++{
+			if game.Cells[game.index(x,y)].Mine {
 				continue
 			}
-			g.Cells[g.index(x,y)].MinesNear = g.countNeighborMines(x, y)
+			game.Cells[game.index(x,y)].MinesNear = game.countNeighborMines(x, y)
 		}
 	}
 }
 
-func (g *Game) countNeighborMines(x, y int) int {
+func (game *Game) countNeighborMines(x, y int) int {
 	count := 0
 	for dy := -1; dy <=1; dy++{
 		for dx := -1; dx <= 1; dx++ {
@@ -28,10 +28,10 @@ func (g *Game) countNeighborMines(x, y int) int {
 				continue
 			}
 			neighbor_x, neighbor_y := x + dx, y + dy
-			if neighbor_x < 0 || neighbor_y < 0 || neighbor_x >= g.Width || neighbor_y >= g.Height {
+			if neighbor_x < 0 || neighbor_y < 0 || neighbor_x >= game.Width || neighbor_y >= game.Height {
 				continue
 			} 
-			if g.Cells[g.index(neighbor_x, neighbor_y)].Mine {
+			if game.Cells[game.index(neighbor_x, neighbor_y)].Mine {
 				count++
 			}
 		}
