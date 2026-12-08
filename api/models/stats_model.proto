@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package games.models.v1;
+option go_package = "github.com/daefault/PP_Project/internal/pb/models";
+
+message PlayerStatsModel {
+    string player = 1;
+    int32 games = 2;
+    int32 won = 3;
+    int32 lost = 4;
+}

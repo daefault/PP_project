@@ -1,0 +1,23 @@
+database:
+  host: "postgres"
+  port: 5432
+  username: "admin"
+  password: "admin"
+  name: "minesweeper"
+  ssl_mode: "disable"
+
+redis:
+  host: "redis"
+  port: 6379
+  db: 0
+
+kafka:
+  host: "kafka"
+  port: 9094
+  game_finished_topic_name: "game.finished"
+
+gameService:
+  httpAddr: ":8080"
+
+statsService:
+  grpcAddr: "stats:50052"

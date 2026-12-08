@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сапёр</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+    <header class="hero">
+        <div>
+            <p class="eyebrow">Браузерная игра</p>
+            <h1>Сапёр</h1>
+            <p class="subtitle">Открой все безопасные клетки и не подорвись на мине</p>
+        </div>
+        <div class="hero-side">
+            <div class="hero-badge">Go · gRPC · Kafka</div>
+            <a class="api-link" href="/docs/" target="_blank" rel="noopener">Swagger API</a>
+        </div>
+    </header>
+
+    <section class="card controls">
+        <label class="field">
+            <span>Имя игрока</span>
+            <input id="player" value="artem" maxlength="32" autocomplete="off">
+        </label>
+
+        <div class="difficulties">
+            <button class="difficulty" data-width="9" data-height="9" data-mines="10" onclick="choose(this)">
+                <span class="diff-title">Новичок</span>
+                <span class="diff-info">9 × 9 · 10 мин</span>
+            </button>
+            <button class="difficulty" data-width="16" data-height="16" data-mines="40" onclick="choose(this)">
+                <span class="diff-title">Любитель</span>
+                <span class="diff-info">16 × 16 · 40 мин</span>
+            </button>
+            <button class="difficulty" data-width="30" data-height="16" data-mines="99" onclick="choose(this)">
+                <span class="diff-title">Профи</span>
+                <span class="diff-info">30 × 16 · 99 мин</span>
+            </button>
+        </div>
+
+        <button class="restart" onclick="restart()">Заново</button>
+    </section>
+
+    <section class="hud">
+        <div class="stat">
+            <span>Мины</span>
+            <strong id="minesLeft">—</strong>
+        </div>
+        <div class="stat">
+            <span>Флаги</span>
+            <strong id="flags">0</strong>
+        </div>
+        <div class="stat">
+            <span>Ходы</span>
+            <strong id="moves">0</strong>
+        </div>
+        <div class="stat">
+            <span>Время</span>
+            <strong id="timer">00:00</strong>
+        </div>
+        <div id="status" class="status">Готов к игре</div>
+    </section>
+
+    <div id="error" class="error"></div>
+
+    <section class="card board-card">
+        <div id="grid" class="grid"></div>
+        <p class="hint">ЛКМ — открыть клетку, ПКМ — поставить флаг</p>
+    </section>
+
+    <section class="card stats-card">
+        <div class="stats-head">
+            <h2>Статистика игрока</h2>
+            <div class="stats-form">
+                <input id="statsPlayer" value="artem" maxlength="32" autocomplete="off">
+                <button onclick="showStats()">Показать</button>
+            </div>
+        </div>
+        <div id="stats" class="stats-result">Введите имя игрока и нажмите «Показать»</div>
+    </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

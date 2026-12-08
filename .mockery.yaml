@@ -1,0 +1,10 @@
+packages:
+    github.com/daefault/PP_Project/internal/services/gameService:
+        config:
+            dir: "{{.InterfaceDir}}/mocks"
+            filename: "mocks.go"
+            pkgname: "mocks"
+            structname: "{{.InterfaceName}}"
+        interfaces:
+            GameStorage:
+            GameEventProducer:
